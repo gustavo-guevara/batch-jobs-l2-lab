@@ -1,0 +1,9 @@
+[Unit]
+Description=claims batch 3/3: daily report for finance
+OnFailure=claims-alert@%n.service
+
+[Service]
+Type=oneshot
+User=batch
+ExecStart=/opt/claims-batch/bin/claims-report.sh
+SyslogIdentifier=claims-report

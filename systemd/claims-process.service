@@ -1,0 +1,11 @@
+[Unit]
+Description=claims batch 2/3: validate claims and write the ledger
+OnSuccess=claims-report.service
+OnFailure=claims-alert@%n.service
+
+[Service]
+Type=oneshot
+User=batch
+ExecStart=/opt/claims-batch/bin/claims-process.sh
+SyslogIdentifier=claims-process
+TimeoutStartSec=30min

@@ -1,0 +1,8 @@
+[Unit]
+Description=alert: %i failed
+
+[Service]
+Type=oneshot
+User=batch
+ExecStart=/opt/claims-batch/bin/alert.sh %i
+SyslogIdentifier=claims-alert
